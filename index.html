@@ -5,10 +5,11 @@
 <title>ที่ทำตารางเรียน</title>
 <meta name="claude:search" content="เครื่องมือทำตารางเรียนรายสัปดาห์ กรอกรหัสวิชา ชื่อวิชา เวลา ห้อง และวันสอบ แล้วเลือกธีมสี (พ่อขุนราม ชมพู ฟ้า พีช คริสต์มาส) ได้ตารางสวยๆ ไว้แคปหน้าจอ ข้อมูลอยู่ในหน้าเว็บชั่วคราวเท่านั้น คล้ายแอปตารางเรียน timetable maker">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;600;700&family=Space+Grotesk:wght@600;700&family=Kodchasan:wght@600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ui-bg:#FAF7F5;--ui-card:#FFFFFF;--ui-text:#2B2326;--ui-sub:#6B5F64;--ui-border:#E6DDE0;--ui-acc:#B04C77;--ui-on:#FFFFFF;--ui-err:#B3261E;
+:root{--fb:'Arabica','Prompt',sans-serif;--ft:'Nombueang','Kodchasan',sans-serif;--ui-bg:#FAF7F5;--ui-card:#FFFFFF;--ui-text:#2B2326;--ui-sub:#6B5F64;--ui-border:#E6DDE0;--ui-acc:#B04C77;--ui-on:#FFFFFF;--ui-err:#B3261E;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ui-bg:#1B1819;--ui-card:#262224;--ui-text:#F0E9EC;--ui-sub:#B9ADB2;--ui-border:#3C3539;--ui-acc:#E08BAF;--ui-on:#1B1819;--ui-err:#FFB4AB}}
 :root[data-theme="dark"]{--ui-bg:#1B1819;--ui-card:#262224;--ui-text:#F0E9EC;--ui-sub:#B9ADB2;--ui-border:#3C3539;--ui-acc:#E08BAF;--ui-on:#1B1819;--ui-err:#FFB4AB}
@@ -39,19 +40,20 @@ button{font:inherit;cursor:pointer}
 .x{background:transparent;border:0;color:var(--ui-sub);font-size:20px;line-height:1;padding:6px 10px}
 .hint{font-size:13px;color:var(--ui-sub);margin:0}
 /* poster */
-#poster{background:var(--bg);padding:18px 12px 16px;border-radius:20px;display:flex;flex-direction:column;gap:12px;font-family:'Noto Sans Thai',sans-serif}
-#poster h3{margin:0;text-align:center;font-size:19px;line-height:1.35;color:var(--title);font-weight:700}
-.row{display:flex;gap:8px}
-.dl{width:54px;flex-shrink:0;background:var(--main);color:var(--dlt);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;padding:6px 0}
-.dl b{font-family:'Space Grotesk',sans-serif;font-size:14px}
+#poster{background:var(--bg);padding:28px 22px 26px;border-radius:20px;display:flex;flex-direction:column;gap:18px;font-family:var(--fb)}
+#poster h3{margin:0;text-align:center;font-family:var(--ft);font-size:calc(39px*var(--u,.4));line-height:1.35;color:var(--title);font-weight:700}
+.row{display:flex;gap:14px}
+.dl{width:60px;flex-shrink:0;background:var(--main);color:var(--dlt);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;padding:6px 0}
+.dl b{font-size:15px}
 .dl i{font-style:normal;font-size:13px;font-weight:600}
-.pn{flex:1;min-width:0;min-height:48px;background:var(--panel);border-radius:14px;padding:7px;display:flex;flex-direction:column;gap:7px;justify-content:center}
-.c{background:var(--card);border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.pn{flex:1;min-width:0;min-height:56px;background:var(--panel);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.c{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .c1{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.tm{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:var(--time)}
-.rm{background:var(--pill);color:#FFFFFF;border-radius:999px;padding:0 9px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12px}
-.nm{font-weight:600;font-size:14px;line-height:1.4;color:var(--text)}
-.nm b{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.tm{font-weight:700;font-size:15px;color:var(--time)}
+.cx{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}.pl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rm{background:var(--pill);color:#FFFFFF;border-radius:999px;padding:0 9px;font-weight:600;font-size:12px}
+.nm{font-weight:600;font-size:14px;line-height:1.5;color:var(--text)}
+.nm b{font-weight:700}
 .ex{align-self:flex-start;background:var(--exam);color:var(--ext);border-radius:999px;padding:0 9px;font-weight:600;font-size:12px}
 .empty{color:var(--text);opacity:.45;font-size:12px;text-align:center}
 @media (min-width:900px){main{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:start;column-gap:24px}
@@ -59,20 +61,28 @@ main>header{grid-column:1/-1}#s-info{grid-column:1;grid-row:2}#s-add{grid-column
 .row2{display:flex;gap:8px}.row2 .btn{flex:1}.alt{background:transparent;color:var(--ui-acc);border:1px solid var(--ui-acc)}
 #out img{width:100%;border-radius:14px;margin-top:10px;display:block}
 .acct{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.no{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;letter-spacing:1px;user-select:all}
-.cap main{display:block;padding:0;max-width:none}.cap main>*:not(#poster){display:none}.cap #poster{margin:8px auto;border-radius:16px;cursor:pointer}
+.xp .row,.cap #poster .row{flex:1 1 auto}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(0,0,0,.75);color:#FFFFFF;font-size:14px;padding:8px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s}.toast.on{opacity:1}
+#poster h3{display:flex;align-items:center;justify-content:center;gap:.45em}#poster h3 .ic{width:1.35em;height:1.35em;flex-shrink:0}
+.ft{display:flex;justify-content:center;align-items:center;gap:calc(26px*var(--u,.4));padding-top:calc(6px*var(--u,.4))}.ft .ic{width:calc(46px*var(--u,.4));height:calc(46px*var(--u,.4));flex-shrink:0}
+#poster{position:relative}#poster h3{position:relative;z-index:1}.hd{position:absolute;top:0;left:0;right:0;pointer-events:none;overflow:hidden;border-radius:20px 20px 0 0}.hd svg{width:100%;height:auto;display:block}
+.row{position:relative}.dl{position:relative}.pn{position:relative;overflow:hidden}.pat{position:absolute;left:0;top:50%;margin-top:-20%;width:100%;height:auto;aspect-ratio:5/2;pointer-events:none}.pn>.c{position:relative;z-index:1}
+.wr{position:absolute;right:calc(10px*var(--u,.4));top:0;height:calc(165px*var(--u,.4));width:auto;pointer-events:none;z-index:2}.th-xmas .wr+.c{padding-right:calc(95px*var(--u,.4))}
+.ld{position:absolute;left:calc(-10px*var(--u,.4));top:calc(-24px*var(--u,.4));width:calc(64px*var(--u,.4));height:calc(64px*var(--u,.4));z-index:2}.lb{left:calc(-18px*var(--u,.4));top:calc(-30px*var(--u,.4));width:calc(100px*var(--u,.4));height:auto}
+.sc{position:absolute;left:-3%;top:calc(-22px*var(--u,.4));width:106%;height:auto;z-index:2}.hat{position:absolute;left:calc(-14px*var(--u,.4));top:calc(-72px*var(--u,.4));width:calc(120px*var(--u,.4));height:auto;z-index:2}
 </style>
 </head>
 <body>
 <main>
+<p id="errb" hidden style="background:#FFE5E0;color:#8A1C10;border-radius:12px;padding:10px 14px;font-size:14px;margin:0"></p>
 <header>
 <h1>ทำตารางเรียนของคุณ</h1>
-<p class="sub">กรอกวิชา เลือกธีม แล้วกด “โหมดแคปหน้าจอ” เพื่อแคปตารางไปใช้ได้เลย ข้อมูลอยู่ในหน้านี้ชั่วคราว ปิดหรือรีเฟรชแล้วหาย</p>
+<p class="sub">กรอกวิชา เลือกธีม แล้วตั้งขนาดรูปเป็น px กดบันทึกเป็นรูปภาพได้เลย ข้อมูลอยู่ในหน้านี้ชั่วคราว ปิดหรือรีเฟรชแล้วหาย</p>
 </header>
 
 <section class="card" id="s-info" aria-labelledby="h-info">
 <h2 id="h-info">ชื่อตาราง</h2>
-<div class="grid"><label>ชื่อคณะ<input id="fac" value="คณะสื่อสารมวลชน" placeholder="เช่น คณะนิเทศศาสตร์" autocomplete="off"></label><label>ภาคเรียน/ปี<input id="term" value="2/69" placeholder="เช่น 2/69" autocomplete="off"></label></div>
+<div class="grid"><label>ชื่อคณะ<input id="fac" value="" placeholder="เช่น คณะนิเทศศาสตร์" autocomplete="off"></label><label>ภาคเรียน/ปี<input id="term" value="" placeholder="เช่น 2/69" autocomplete="off"></label></div>
 </section>
 
 <section class="card" id="s-add" aria-labelledby="h-add">
@@ -98,16 +108,21 @@ main>header{grid-column:1/-1}#s-info{grid-column:1;grid-row:2}#s-add{grid-column
 
 <section id="poster" aria-label="ตารางเรียน"></section>
 
-<section class="card" id="savebox">
-<button class="btn" id="cap" type="button">โหมดแคปหน้าจอ</button>
-<p class="hint" id="smsg" style="margin-top:8px">ตารางจะย่อหรือขยายให้พอดีจอเดียว แคปเสร็จแล้วแตะที่ตารางเพื่อกลับ</p>
+<section class="card" id="savebox" aria-labelledby="h-save">
+<h2 id="h-save">บันทึกเป็นรูปภาพ</h2>
+<div class="grid"><label>กว้าง (px)<input id="sw" type="number" inputmode="numeric" min="200" max="8000" value="1080"></label><label>สูง (px)<input id="sh" type="number" inputmode="numeric" min="200" max="8000" value="2400"></label></div>
+<p class="hint" style="margin-top:10px">ตัวอย่างขนาด กดเพื่อใส่ให้</p>
+<div class="themes" id="presets" style="margin-top:6px"></div>
+<button class="btn" id="save" type="button" style="margin-top:12px">บันทึกเป็นรูป</button>
+<p class="hint" id="smsg" role="status" style="margin-top:8px">ตั้งขนาดได้ตั้งแต่ 200 ถึง 8000 px ต่อด้าน ตารางจะยืดให้เต็มรูป ใช้ทำวอลเปเปอร์มือถือได้</p>
+<div id="out"></div>
 </section>
 
 <section class="card" id="s-list" aria-labelledby="h-list">
 <h2 id="h-list">วิชาที่เพิ่มไว้</h2>
 <ul class="list" id="list"></ul>
 <p class="hint" style="margin-top:10px">กด × เพื่อลบวิชา</p>
-<button class="ghost" id="clear" type="button" style="margin-top:10px">ล้างทั้งหมด</button>
+<button class="ghost" id="clear" type="button" style="margin-top:10px">ล้างทั้งหมด</button> <button class="ghost" id="demo" type="button" style="margin-top:10px">ใส่ตัวอย่างดูก่อน</button>
 </section>
 <section class="card" id="s-donate">
 <h2>สนับสนุนผู้ออกแบบ</h2>
@@ -116,47 +131,51 @@ main>header{grid-column:1/-1}#s-info{grid-column:1;grid-row:2}#s-add{grid-column
 <p class="hint" id="cmsg" role="status"></p>
 </section>
 </main>
-<div class="toast" id="toast">แตะที่ตารางเพื่อกลับ</div>
+
 
 <script>
+window.onerror=function(m,u,l){var e=document.getElementById('errb');if(e){e.hidden=false;e.textContent='เกิดข้อผิดพลาด: '+m+' (บรรทัด '+l+') ส่งภาพหน้านี้ให้ผู้พัฒนาได้เลย'}};
 (function(){
 var THEMES={
-ram:{n:'พ่อขุนราม',bg:'#14274E',title:'#FFFFFF',main:'#E3B23C',dlt:'#14274E',panel:'#FFF3C9',dp:['#FFF3C9','#FFE1EC','#D9F3DF','#FFE0CC','#D8F1F5'],card:'#FFFFFF',text:'#14274E',time:'#14274E',exam:'#FFF1D6',ext:'#9A3412',pill:'#14274E',star:1},
-pink:{n:'ชมพูละมุน',bg:'#F7DDE8',title:'#4A2A3A',main:'#B04C77',panel:'#FFF6F9',card:'#FFFFFF',text:'#4A2A3A',time:'#B04C77',exam:'#FBE6EE',pill:'#B04C77'},
-blue:{n:'ฟ้าใส',bg:'#DCEBF7',title:'#1F3A52',main:'#3F6F96',panel:'#F7F3EA',card:'#FFFFFF',text:'#1F3A52',time:'#3F6F96',exam:'#E6F1FA',pill:'#3F6F96'},
-peach:{n:'พีชโรส',bg:'#F3D9D2',title:'#5A2A2E',main:'#A94F52',panel:'#FBF1E8',card:'#FFFFFF',text:'#5A2A2E',time:'#A94F52',exam:'#F6E3D8',pill:'#A94F52'},
-xmas:{n:'คริสต์มาส',bg:'#1E7B4F',title:'#FFFFFF',main:'#D62F3C',panel:'#FFF6E5',card:'#FFFFFF',text:'#14573A',time:'#C8283A',exam:'#FDEBD0',pill:'#1E7B4F'}
+ram:{n:'พ่อขุนราม',bg:'#14274E',title:'#FFFFFF',main:'#E3B23C',dlt:'#14274E',panel:'#FFF3C9',dp:['#FFF3C9','#FFE1EC','#D9F3DF','#FFE0CC','#D8F1F5'],card:'#FFFFFF',text:'#14274E',time:'#14274E',exam:'#FFF1D6',ext:'#9A4412',pill:'#14274E',star:1,h:['book','pencil'],f:['pencil','stele','book','stele','pencil']},
+pink:{n:'ชมพูละมุน',bg:'#F7DDE8',title:'#4A2A3A',main:'#B04C77',panel:'#FFF6F9',card:'#FFFFFF',text:'#4A2A3A',time:'#B04C77',exam:'#FBE6EE',pill:'#B04C77',h:[],f:['flower','cupcake','donut','cupcake','flower']},
+blue:{n:'ฟ้าใส',bg:'#DCEBF7',title:'#1F3A52',main:'#3F6F96',panel:'#F7F3EA',card:'#FFFFFF',text:'#1F3A52',time:'#3F6F96',exam:'#E6F1FA',pill:'#3F6F96',h:[],f:['snow','snowS','snow','snowS','snow']},
+peach:{n:'พีชโรส',bg:'#F3D9D2',title:'#5A2A2E',main:'#A94F52',panel:'#FBF1E8',card:'#FFFFFF',text:'#5A2A2E',time:'#A94F52',exam:'#F6E3D8',pill:'#A94F52',h:['peach','peach'],f:['leaf','peach','peach','peach','leaf']},
+xmas:{n:'คริสต์มาส',bg:'#1E7B4F',title:'#FFFFFF',main:'#D62F3C',panel:'#FFF6E5',card:'#FFFFFF',text:'#14573A',time:'#C8283A',exam:'#FDEBD0',pill:'#1E7B4F',h:['deer','cane'],f:['cane','deer','cane','deer','cane']}
 };
 var DAYS=[['Mon','จันทร์'],['Tue','อังคาร'],['Wed','พุธ'],['Thu','พฤหัสฯ'],['Fri','ศุกร์']];
-var items=[
-[1,'07:30','09:20','CDM3405','หลักกลยุทธ์การสื่อสารเพื่อการณรงค์','SKB502','สอบ 20 มี.ค. คาบ B'],
-[1,'11:30','13:20','CDM2302','หลักการสื่อข่าวและการเขียนข่าว','VPB501','สอบ 16 มี.ค. คาบ A'],
-[2,'07:30','09:20','CDM4412','การสื่อสารสุขภาพแบบดิจิทัล','SKB503','สอบ 22 มี.ค. คาบ A'],
-[2,'09:30','11:20','CDM3209','การสื่อสารระหว่างวัฒนธรรม','SKB504','สอบ 21 มี.ค. คาบ A'],
-[2,'11:30','13:20','CDM4213','การสื่อสารในภาวะวิกฤต','SKB501','สอบ 14 มี.ค. คาบ A'],
-[2,'13:30','15:20','CDM3407','สื่อมวลชนเพื่อการโฆษณา','SKB501','สอบ 14 มี.ค. คาบ A'],
-[3,'13:30','15:20','CDM2304','หลักการถ่ายภาพเพื่อการสื่อสาร','SKB504','สอบ 10 มี.ค. คาบ A']
-].map(function(a,i){return{id:i+1,day:a[0],s:a[1],e:a[2],code:a[3],name:a[4],room:a[5],exam:a[6]}});
+var SAMPLE=[
+[1,'09:30','11:20','ABC101','วิชาตัวอย่าง 1','ห้อง 101','สอบ 1 มี.ค. คาบ A'],
+[1,'13:30','15:20','ABC102','วิชาตัวอย่าง 2','ห้อง 102',''],
+[3,'09:30','11:20','ABC201','วิชาตัวอย่าง 3','ห้อง 201','สอบ 3 มี.ค. คาบ B']
+];
+function mkItems(a){return a.map(function(x,i){return{id:i+1,day:x[0],s:x[1],e:x[2],code:x[3],name:x[4],room:x[5],exam:x[6]}})}
+var items=[];
 var nextId=100,theme='ram',armed=false,armTimer=null;
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function t(s){return s.replace(/^0/,'')}
 function mins(s){var p=s.split(':');return +p[0]*60+ +p[1]}
 function sorted(d){return items.filter(function(x){return x.day===d}).sort(function(a,b){return mins(a.s)-mins(b.s)})}
+function ic(){return ''}
+function lab(){return ''}
+var HD={},PAT={},WR='',DECO=false;
 function render(){
 var T=THEMES[theme],p=$('poster');
-['bg','title','main','panel','card','text','time','exam','pill'].forEach(function(k){p.style.setProperty('--'+k,T[k])});p.style.setProperty('--dlt',T.dlt||'#FFFFFF');p.style.setProperty('--ext',T.ext||T.text);
-var ttl=('ตารางเรียน'+$('fac').value.trim()+' '+$('term').value.trim()).trim(),st=T.star?'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="vertical-align:middle;margin:0 6px"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#E3B23C"/></svg>':'';var h='<h3>'+st+esc(ttl)+st+'</h3>';
+['bg','title','main','panel','card','text','time','exam','pill'].forEach(function(k){p.style.setProperty('--'+k,T[k])});p.style.setProperty('--dlt',T.dlt||'#FFFFFF');p.style.setProperty('--ext',T.ext||T.text);p.style.setProperty('--u',(p.clientWidth||360)/990);
+var ttl=('ตารางเรียน'+$('fac').value.trim()+' '+$('term').value.trim()).trim();var h=(DECO&&HD[theme]||'')+'<h3>'+(DECO?ic(T.h[0]):'')+'<span>'+esc(ttl)+'</span>'+(DECO?ic(T.h[1]):'')+'</h3>';
 DAYS.forEach(function(d,i){
 var xs=sorted(i);
-h+='<div class="row"><div class="dl"><b>'+d[0]+'</b><i>'+d[1]+'</i></div><div class="pn"'+(T.dp?' style="background:'+T.dp[i]+'"':'')+'>';
+h+='<div class="row"><div class="dl">'+lab(i)+'<b>'+d[0]+'</b><i>'+d[1]+'</i></div><div class="pn"'+(T.dp?' style="background:'+T.dp[i]+'"':'')+'>'+(DECO?(PAT[theme]||'')+(theme==='xmas'?WR:''):'');
 if(!xs.length)h+='<div class="empty">ไม่มีเรียน</div>';
 xs.forEach(function(x){
 h+='<div class="c"><div class="c1"><span class="tm">'+t(x.s)+'–'+t(x.e)+'</span>'+(x.room?'<span class="rm">'+esc(x.room)+'</span>':'')+'</div><div class="nm"><b>'+esc(x.code)+'</b> '+esc(x.name)+'</div>'+(x.exam?'<span class="ex">'+esc(x.exam)+'</span>':'')+'</div>';
 });
 h+='</div></div>';
 });
+p.className='th-'+theme;
 p.innerHTML=h;
+var dm=$('demo');if(dm)dm.hidden=items.length>0;
 var l=$('list');l.innerHTML='';
 if(!items.length){l.innerHTML='<li class="hint">ยังไม่มีวิชา</li>'}
 items.slice().sort(function(a,b){return a.day-b.day||mins(a.s)-mins(b.s)}).forEach(function(x){
@@ -184,19 +203,56 @@ items.push({id:nextId++,day:+$('day').value,s:s,e:e,code:code,name:$('name').val
 ['code','name','room','exam'].forEach(function(k){$(k).value=''});
 render();
 };
+$('demo').onclick=function(){items=mkItems(SAMPLE);render()};
 $('fac').oninput=render;$('term').oninput=render;
 $('clear').onclick=function(){
 var b=$('clear');
 if(!armed){armed=true;b.textContent='กดอีกครั้งเพื่อยืนยันล้างทั้งหมด';armTimer=setTimeout(function(){armed=false;b.textContent='ล้างทั้งหมด'},3500);return}
 clearTimeout(armTimer);armed=false;b.textContent='ล้างทั้งหมด';items=[];render();
 };
-var poster=$('poster');
-function fit(){poster.style.zoom='';poster.style.width=Math.min(innerWidth-16,520)+'px';var W=Math.min(innerWidth-16,520),z=Math.min((innerWidth-16)/W,(innerHeight-16)/poster.offsetHeight);poster.style.zoom=z}
-function capOn(){document.body.classList.add('cap');document.body.style.background=getComputedStyle(poster).getPropertyValue('--bg');scrollTo(0,0);fit();var t=$('toast');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2500)}
-function capOff(){document.body.classList.remove('cap');document.body.style.background='';poster.style.zoom='';poster.style.width=''}
-$('cap').onclick=capOn;
-poster.addEventListener('click',function(){if(document.body.classList.contains('cap'))capOff()});
-addEventListener('resize',function(){if(document.body.classList.contains('cap'))fit()});
+var poster=$('poster'),dl=null,sb=$('save'),sm=$('smsg'),out=$('out');
+try{if(window.claude&&claude.use){var pr=claude.use('downloads');if(pr&&pr.then)pr.then(function(d){if(d)dl=d}).catch(function(){})}}catch(e){}
+function lay(el,ar){
+el.style.height='';el.style.zoom='';
+function sw(w){el.style.width=w+'px';el.style.setProperty('--u',w/990)}
+var Wb=420,h,i;
+for(i=0;i<8;i++){sw(Wb);h=el.offsetHeight;var n=Math.max(300,Math.min(2400,Math.ceil(h*ar)+1));if(n===Wb)break;Wb=n}
+sw(Wb);h=el.offsetHeight;
+while(h>Math.ceil(Wb/ar)&&Wb<2400){Wb+=8;sw(Wb);h=el.offsetHeight}
+var Hb=Math.ceil(Wb/ar);el.style.height=Hb+'px';
+return{w:Wb,h:Hb}}
+function mk(W,H){
+var host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0';
+var c=poster.cloneNode(true);c.classList.add('xp');c.style.borderRadius='0';host.appendChild(c);document.body.appendChild(host);
+var r=lay(c,W/H);
+return html2canvas(c,{scale:W/r.w,backgroundColor:null,useCORS:true}).then(function(cv){
+document.body.removeChild(host);
+var A=document.createElement('canvas');A.width=W;A.height=H;var g=A.getContext('2d');
+g.fillStyle=poster.style.getPropertyValue('--bg');g.fillRect(0,0,W,H);
+g.drawImage(cv,0,0,W,H);
+return A}).catch(function(e){if(host.parentNode)document.body.removeChild(host);throw e});
+}
+function num(id){return Math.round(parseFloat($(id).value))}
+sb.onclick=function(){
+var W=num('sw'),H=num('sh');
+if(!(W>=200&&H>=200)){sm.textContent='ใส่ขนาดอย่างน้อย 200 px ทั้งกว้างและสูง';return}
+if(W>8000||H>8000){sm.textContent='ขนาดใหญ่สุด 8000 px ต่อด้าน';return}
+if(typeof html2canvas==='undefined'){sm.textContent='โหลดตัวสร้างรูปไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่';return}
+sb.disabled=true;sm.textContent='กำลังสร้างรูป '+W+'×'+H+' px ใช้เวลาสักครู่...';out.innerHTML='';
+var ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),sc=[1,.75,.5];
+function tryNext(i){return mk(Math.round(W*sc[i]),Math.round(H*sc[i])).catch(function(e){if(i<sc.length-1)return tryNext(i+1);throw e})}
+ready.then(function(){return tryNext(0)}).then(function(A){var fw=A.width,fh=A.height;return new Promise(function(ok,no){A.toBlob(function(b){b?ok({b:b,w:fw,h:fh}):no(new Error('blob'))},'image/png')})}).then(function(r){
+var name='timetable-'+r.w+'x'+r.h+'.png',note=(r.w!==W)?' (เครื่องสร้างขนาดเต็มไม่ไหว จึงลดเหลือ '+r.w+'×'+r.h+' px)':'';
+function fb(msg){
+var u=URL.createObjectURL(r.b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+out.innerHTML='';var im=new Image();im.src=u;im.alt='ตารางเรียน '+r.w+'×'+r.h+' px';out.appendChild(im);
+var p=document.createElement('p');p.className='hint';p.textContent='ถ้าไฟล์ไม่ลงเครื่อง กดค้างที่รูปแล้วเลือกบันทึก (บนคอมคลิกขวา แล้วเลือกบันทึกรูปภาพเป็น) ถ้าเปิดอยู่ในแอป Claude แล้วบันทึกไม่ได้ ให้เปิดลิงก์นี้ใน Chrome หรือ Safari แล้วกดบันทึกอีกครั้ง';out.appendChild(p);sm.textContent=msg}
+if(dl){return dl.save({filename:name,data:r.b}).then(function(){sm.textContent='บันทึกแล้ว '+r.w+'×'+r.h+' px'+note}).catch(function(e){if(e&&e.code==='declined')throw e;fb('แอปนี้บันทึกไฟล์ให้ไม่ได้ ดูรูปด้านล่าง กดค้างที่รูปเพื่อบันทึก หรือเปิดลิงก์ใน Chrome'+note)})}
+fb('สร้างรูป '+r.w+'×'+r.h+' px เสร็จแล้ว'+note);
+}).catch(function(e){sm.textContent=(e&&e.code==='declined')?'ยกเลิกการบันทึก':'สร้างรูปไม่สำเร็จ ลองลดขนาดรูปแล้วลองใหม่'}).then(function(){sb.disabled=false});
+};
+[['มือถือ 1080×2400',1080,2400],['iPhone 1170×2532',1170,2532],['A4 2480×3508',2480,3508]].forEach(function(p){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p[0];b.onclick=function(){$('sw').value=p[1];$('sh').value=p[2]};$('presets').appendChild(b)});
+addEventListener('resize',function(){poster.style.setProperty('--u',poster.clientWidth/990)});
 $('copy').onclick=function(){var m=$('cmsg');function ok(){m.textContent='คัดลอกแล้ว'}function no(){m.textContent='กดค้างที่เลขบัญชีเพื่อคัดลอก'}try{navigator.clipboard.writeText('1988059362').then(ok,no)}catch(e){no()}};
 render();
 })();
